@@ -14,17 +14,16 @@
     <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Percentage Calculator
   </div>
   <div class="tool-header">
-    <div class="tool-icon tool-icon-lg">
+    <div class="tool-header-icon">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
     </div>
-    <div class="tool-header-text">
+    <div >
       <h1>Percentage Calculator</h1>
       <p>Three calculation modes: percentage of, what percent, and percent change.</p>
     </div>
   </div>
-  <hr class="tool-divider">
 
-  <div class="card">
+  <div class="tool-card-main">
     <form method="POST">
       <div class="form-group">
         <label>Calculation Mode</label>
@@ -44,7 +43,7 @@
           <input type="number" name="y" placeholder="200" step="any" required>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary">
+      <button type="submit" class="btn-primary">
         <span class="btn-text">Calculate</span>
         <span class="spinner"></span>
       </button>
@@ -52,9 +51,9 @@
 
     {% if result %}
       {% if result.error %}
-        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+        <div class="alert-error" style="margin-top:20px;">{{ result.error }}</div>
       {% else %}
-        <div class="result-area" style="margin-top:24px;text-align:center;">
+        <div class="result-box" style="margin-top:24px;text-align:center;">
           <p style="font-size:16px;color:#64748B;margin-bottom:8px;">{{ result.label }}</p>
           <div style="font-family:'Space Grotesk',sans-serif;font-size:48px;font-weight:700;color:#2563EB;">{{ result.answer }}{% if result.mode == 2 or result.mode == 3 %}%{% endif %}</div>
         </div>
@@ -65,13 +64,54 @@
   <div class="seo-section">
     <p>The ANS Tools Percentage Calculator handles three common percentage problems: finding a percentage of a number, finding what percentage one number is of another, and calculating the percentage change between two values.</p>
     <h2>How to Use the Percentage Calculator</h2>
-    <ol>
+    <ol class="how-to-steps">
       <li>Select the calculation mode from the dropdown</li>
       <li>Enter the values in the X and Y fields</li>
       <li>Click "Calculate" to see the result instantly</li>
     </ol>
   </div>
 </div>
+<div class="seo-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Is the percentage calculator free?</h3>
+      <p>Yes, completely free with no signup required.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I find what percent X is of Y?</h3>
+      <p>Select "X is what % of Y" mode, enter X as the part and Y as the total, then click Calculate. The result shows the percentage X represents of Y.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I calculate percentage increase?</h3>
+      <p>Select "Percentage change" mode, enter the original value and new value. The calculator shows the percentage increase or decrease between the two values.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I calculate percentage decrease?</h3>
+      <p>Yes. Use the percentage change mode. If the new value is less than the original, the result will show a negative percentage indicating a decrease.</p>
+    </div>
+  </div>
+
+  <div class="seo-section">
+    <h2>Related Tools</h2>
+    <div class="related-grid">
+      <a href="/tools/bmi-calculator" class="related-card">
+        <span>BMI Calculator</span>
+        <small>Calculate your Body Mass Index</small>
+      </a>
+      <a href="/tools/emi-calculator" class="related-card">
+        <span>EMI Calculator</span>
+        <small>Calculate monthly loan payments</small>
+      </a>
+      <a href="/tools/tip-calculator" class="related-card">
+        <span>Tip Calculator</span>
+        <small>Calculate tip and split bills</small>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+
 <script>
 function updateMode() {
   const mode = document.getElementById('pct-mode').value;

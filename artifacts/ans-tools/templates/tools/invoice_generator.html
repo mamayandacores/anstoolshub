@@ -14,17 +14,16 @@
     <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Invoice Generator
   </div>
   <div class="tool-header">
-    <div class="tool-icon tool-icon-lg">
+    <div class="tool-header-icon">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
     </div>
-    <div class="tool-header-text">
+    <div >
       <h1>Invoice Generator</h1>
       <p>Create professional PDF invoices with line items, tax, and totals.</p>
     </div>
   </div>
-  <hr class="tool-divider">
 
-  <div class="card">
+  <div class="tool-card-main">
     <form method="POST">
       <div class="form-row form-row-2">
         <div>
@@ -61,9 +60,9 @@
           <button type="button" class="remove-item-btn" onclick="this.closest('.invoice-item-row').remove()">&times;</button>
         </div>
       </div>
-      <button type="button" id="add-item" class="btn btn-secondary" style="margin:12px 0 20px;">+ Add Item</button>
+      <button type="button" id="add-item" class="btn-copy" style="margin:12px 0 20px;">+ Add Item</button>
 
-      <button type="submit" class="btn btn-primary btn-full">
+      <button type="submit" class="btn-primary">
         <span class="btn-text">Generate Invoice PDF</span>
         <span class="spinner"></span>
       </button>
@@ -71,12 +70,12 @@
 
     {% if result %}
       {% if result.error %}
-        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+        <div class="alert-error" style="margin-top:20px;">{{ result.error }}</div>
       {% else %}
-        <div class="result-area" style="margin-top:24px;">
+        <div class="result-box" style="margin-top:24px;">
           <div class="alert alert-success">Invoice {{ result.invoice_no }} generated. Total: ${{ result.total }}</div>
           <div class="download-area">
-            <a href="data:application/pdf;base64,{{ result.b64 }}" download="invoice-{{ result.invoice_no }}.pdf" class="btn btn-success">Download Invoice PDF</a>
+            <a href="data:application/pdf;base64,{{ result.b64 }}" download="invoice-{{ result.invoice_no }}.pdf" class="btn-download">Download Invoice PDF</a>
           </div>
         </div>
       {% endif %}
@@ -86,12 +85,51 @@
   <div class="seo-section">
     <p>Create professional PDF invoices for free. Add your business and client details, line items with quantities and prices, set a tax rate, and download a formatted PDF invoice instantly. No account, no watermark.</p>
     <h2>How to Generate an Invoice</h2>
-    <ol>
+    <ol class="how-to-steps">
       <li>Fill in your business name and client details</li>
       <li>Set the invoice number, date, and due date</li>
       <li>Add line items with descriptions, quantities, and prices</li>
       <li>Set a tax rate if applicable and click "Generate Invoice PDF"</li>
     </ol>
   </div>
+
+  <div class="seo-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Is the invoice generator free?</h3>
+      <p>Yes, completely free. No account, no subscription, no watermarks.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I add tax to my invoice?</h3>
+      <p>Yes. Enter a tax percentage and the calculator will automatically compute the tax amount and grand total.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What format is the invoice saved as?</h3>
+      <p>Invoices are generated as PDF files which you can download, print, or email to clients.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I add my company logo?</h3>
+      <p>Currently the invoice generator includes text-based branding. Logo upload may be added in a future update.</p>
+    </div>
+  </div>
+
+  <div class="seo-section">
+    <h2>Related Tools</h2>
+    <div class="related-grid">
+      <a href="/tools/pdf-merger" class="related-card">
+        <span>PDF Merger</span>
+        <small>Merge PDF documents together</small>
+      </a>
+      <a href="/tools/word-counter" class="related-card">
+        <span>Word Counter</span>
+        <small>Count words in your documents</small>
+      </a>
+      <a href="/tools/percentage-calculator" class="related-card">
+        <span>Percentage Calculator</span>
+        <small>Calculate tax percentages</small>
+      </a>
+    </div>
+  </div>
+
 </div>
 {% endblock %}

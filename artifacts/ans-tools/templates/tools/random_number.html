@@ -14,17 +14,16 @@
     <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Random Number Generator
   </div>
   <div class="tool-header">
-    <div class="tool-icon tool-icon-lg">
+    <div class="tool-header-icon">
       <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
     </div>
-    <div class="tool-header-text">
+    <div >
       <h1>Random Number Generator</h1>
       <p>Generate one or multiple random numbers in any range instantly.</p>
     </div>
   </div>
-  <hr class="tool-divider">
 
-  <div class="card">
+  <div class="tool-card-main">
     <form method="POST">
       <div class="form-row form-row-3">
         <div class="form-group">
@@ -40,7 +39,7 @@
           <input type="number" name="count" value="1" min="1" max="100" required>
         </div>
       </div>
-      <button type="submit" class="btn btn-primary">
+      <button type="submit" class="btn-primary">
         <span class="btn-text">Generate Numbers</span>
         <span class="spinner"></span>
       </button>
@@ -48,9 +47,9 @@
 
     {% if result %}
       {% if result.error %}
-        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+        <div class="alert-error" style="margin-top:20px;">{{ result.error }}</div>
       {% else %}
-        <div class="result-area" style="margin-top:24px;">
+        <div class="result-box" style="margin-top:24px;">
           <h3>Generated Numbers (range: {{ result.min }}–{{ result.max }})</h3>
           {% if result.count == 1 %}
             <div style="text-align:center;padding:20px;">
@@ -64,7 +63,7 @@
             </div>
           {% endif %}
           <div class="download-area" style="margin-top:16px;">
-            <button class="btn btn-secondary" onclick="copyText('{{ result.numbers | join(', ') }}', this)">Copy All Numbers</button>
+            <button class="btn-copy" onclick="copyText('{{ result.numbers | join(', ') }}', this)">Copy All Numbers</button>
           </div>
         </div>
       {% endif %}
@@ -74,12 +73,51 @@
   <div class="seo-section">
     <p>Generate truly random integers in any range you specify. Perfect for lotteries, raffles, games, statistical sampling, or any situation where you need unbiased random numbers. Generate up to 100 numbers at once.</p>
     <h2>How to Generate Random Numbers</h2>
-    <ol>
+    <ol class="how-to-steps">
       <li>Set the minimum and maximum values for the range</li>
       <li>Enter how many numbers you want to generate (1–100)</li>
       <li>Click "Generate Numbers" to get your results</li>
       <li>Copy all numbers to clipboard with one click</li>
     </ol>
   </div>
+
+  <div class="seo-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Is the random number generator free?</h3>
+      <p>Yes, completely free with no signup required.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are the numbers truly random?</h3>
+      <p>Our generator uses Python's cryptographically secure random number generation for high-quality randomness suitable for most applications.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What range can I use?</h3>
+      <p>You can generate random numbers between any two integers — from negative numbers to very large positive numbers.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can I generate multiple random numbers at once?</h3>
+      <p>Yes. Specify the quantity field to generate multiple random numbers in a single click.</p>
+    </div>
+  </div>
+
+  <div class="seo-section">
+    <h2>Related Tools</h2>
+    <div class="related-grid">
+      <a href="/tools/password-generator" class="related-card">
+        <span>Password Generator</span>
+        <small>Generate random secure passwords</small>
+      </a>
+      <a href="/tools/percentage-calculator" class="related-card">
+        <span>Percentage Calculator</span>
+        <small>Calculate any percentage</small>
+      </a>
+      <a href="/tools/bmi-calculator" class="related-card">
+        <span>BMI Calculator</span>
+        <small>Calculate your Body Mass Index</small>
+      </a>
+    </div>
+  </div>
+
 </div>
 {% endblock %}

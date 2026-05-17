@@ -1,40 +1,75 @@
-// Header shadow on scroll
-const header = document.getElementById('site-header');
-window.addEventListener('scroll', () => {
-  header && header.classList.toggle('scrolled', window.scrollY > 10);
-  backToTop && backToTop.classList.toggle('show', window.scrollY > 300);
-}, { passive: true });
-
-// Hamburger menu
+// ===== HAMBURGER MENU =====
 const hamburger = document.getElementById('hamburger');
-const navMobile = document.getElementById('nav-mobile');
-if (hamburger && navMobile) {
+const mobileNav = document.getElementById('mobileNav');
+if (hamburger) {
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    navMobile.classList.toggle('open');
+    mobileNav.classList.toggle('open');
   });
 }
 
-// Back to top
-const backToTop = document.getElementById('back-to-top');
-if (backToTop) {
-  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+// ===== TOOL SEARCH FILTER =====
+function filterTools() {
+  const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.tool-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const name = (card.getAttribute('data-name') || '').toLowerCase();
+    const show = name.includes(query);
+    card.style.display = show ? 'flex' : 'none';
+    if (show) visible++;
+  });
+  const noResults = document.getElementById('noResults');
+  if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
 }
 
-// Cookie consent
-const cookieBanner = document.getElementById('cookie-banner');
-const cookieAccept = document.getElementById('cookie-accept');
-if (cookieBanner) {
-  if (!localStorage.getItem('cookie_accepted')) {
-    setTimeout(() => cookieBanner.classList.add('show'), 800);
+// ===== CATEGORY FILTER =====
+function filterCategory(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const searchInput = document.getElementById('toolSearch');
+  if (searchInput) searchInput.value = '';
+  const cards = document.querySelectorAll('.tool-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const cardCat = card.getAttribute('data-category') || '';
+    const show = cat === 'all' || cardCat === cat;
+    card.style.display = show ? 'flex' : 'none';
+    if (show) visible++;
+  });
+  const noResults = document.getElementById('noResults');
+  if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+}
+
+// ===== COOKIE CONSENT =====
+function acceptCookies() {
+  localStorage.setItem('cookieAccepted', '1');
+  const banner = document.getElementById('cookieBanner');
+  if (banner) banner.style.display = 'none';
+}
+window.addEventListener('load', () => {
+  if (localStorage.getItem('cookieAccepted')) {
+    const banner = document.getElementById('cookieBanner');
+    if (banner) banner.style.display = 'none';
   }
-  cookieAccept && cookieAccept.addEventListener('click', () => {
-    localStorage.setItem('cookie_accepted', '1');
-    cookieBanner.classList.remove('show');
+});
+
+// ===== BACK TO TOP =====
+const backToTop = document.getElementById('backToTop');
+if (backToTop) {
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 300);
   });
 }
 
-// Toast notification
+// ===== HEADER SHADOW ON SCROLL =====
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('header');
+  if (header) {
+    header.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.08)' : '';
+  }
+});
+
+// ===== TOAST NOTIFICATION =====
 function showToast(msg) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -43,182 +78,205 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 2200);
 }
 
-// Copy to clipboard
-function copyText(text, btn) {
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('Copied to clipboard');
-    if (btn) {
-      const orig = btn.textContent;
-      btn.textContent = 'Copied';
-      setTimeout(() => btn.textContent = orig, 1500);
-    }
-  }).catch(() => {
+// ===== COPY TO CLIPBOARD =====
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!'));
+  } else {
     const ta = document.createElement('textarea');
     ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
     document.execCommand('copy');
     document.body.removeChild(ta);
-    showToast('Copied to clipboard');
-  });
+    showToast('Copied to clipboard!');
+  }
 }
 
-// Slider value display
+// ===== RANGE SLIDER VALUE DISPLAY =====
 document.querySelectorAll('input[type="range"]').forEach(slider => {
-  const display = document.getElementById(slider.id + '_val');
-  if (display) display.textContent = slider.value;
-  slider.addEventListener('input', () => {
-    const d = document.getElementById(slider.id + '_val');
-    if (d) d.textContent = slider.value;
-  });
+  const display = document.getElementById(slider.id + '_val') || document.getElementById(slider.id + 'Val');
+  if (display) {
+    display.textContent = slider.value;
+    slider.addEventListener('input', () => { display.textContent = slider.value; });
+  }
 });
 
-// Tool search filter (homepage)
-const searchInput = document.getElementById('tool-search');
-const toolCards = document.querySelectorAll('.tool-card');
-const noResults = document.getElementById('no-results');
-if (searchInput) {
-  searchInput.addEventListener('input', filterTools);
-}
-
-// Category filter pills
-const pills = document.querySelectorAll('.pill');
-let activeCategory = 'all';
-pills.forEach(pill => {
-  pill.addEventListener('click', () => {
-    pills.forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    activeCategory = pill.dataset.cat;
-    filterTools();
-  });
-});
-
-function filterTools() {
-  const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
-  let visible = 0;
-  toolCards.forEach(card => {
-    const name = (card.dataset.name || '').toLowerCase();
-    const cat = card.dataset.category || '';
-    const matchSearch = !q || name.includes(q);
-    const matchCat = activeCategory === 'all' || cat === activeCategory;
-    const show = matchSearch && matchCat;
-    card.classList.toggle('hidden', !show);
-    if (show) visible++;
-  });
-  if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
-}
-
-// Form loading state
+// ===== FORM LOADING STATE =====
 document.querySelectorAll('form').forEach(form => {
   form.addEventListener('submit', () => {
     const btn = form.querySelector('button[type="submit"]');
-    if (btn && !btn.disabled) {
+    if (btn && !btn.dataset.noLoad) {
       btn.disabled = true;
       const spinner = btn.querySelector('.spinner');
       if (spinner) spinner.style.display = 'inline-block';
-      const txt = btn.querySelector('.btn-text');
-      if (txt) txt.textContent = 'Processing...';
     }
   });
 });
 
-// Invoice: add/remove items
-const addItemBtn = document.getElementById('add-item');
-const itemsContainer = document.getElementById('invoice-items');
-if (addItemBtn && itemsContainer) {
-  addItemBtn.addEventListener('click', () => {
-    const row = document.createElement('div');
-    row.className = 'invoice-item-row';
-    row.innerHTML = `
-      <input type="text" name="item_desc" placeholder="Item description" required>
-      <input type="number" name="item_qty" placeholder="Qty" value="1" min="0.01" step="0.01" required>
-      <input type="number" name="item_price" placeholder="Price" value="0.00" min="0" step="0.01" required>
-      <button type="button" class="remove-item-btn" onclick="this.closest('.invoice-item-row').remove()">&times;</button>`;
-    itemsContainer.appendChild(row);
-  });
-}
-
-// Color picker live preview
-const colorInput = document.getElementById('hex-input');
-const colorSwatch = document.getElementById('color-swatch');
-if (colorInput && colorSwatch) {
-  colorInput.addEventListener('input', e => {
-    const val = e.target.value;
-    if (/^#?[0-9A-Fa-f]{6}$/.test(val)) {
-      colorSwatch.style.background = val.startsWith('#') ? val : '#' + val;
-    }
-  });
-}
-
-// TTS (Text to Speech)
-const ttsBtn = document.getElementById('tts-speak');
-const ttsStop = document.getElementById('tts-stop');
-const ttsText = document.getElementById('tts-text');
-const ttsRate = document.getElementById('tts-rate');
-const ttsPitch = document.getElementById('tts-pitch');
-const ttsVoice = document.getElementById('tts-voice');
-
-if (ttsBtn && ttsText) {
-  // Populate voice list
-  function populateVoices() {
-    if (!ttsVoice) return;
-    const voices = speechSynthesis.getVoices();
-    ttsVoice.innerHTML = '';
-    voices.forEach((v, i) => {
-      const opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = `${v.name} (${v.lang})`;
-      ttsVoice.appendChild(opt);
-    });
+// ===== TEXT TO SPEECH =====
+function speakText() {
+  const text = document.getElementById('ttsText');
+  if (!text || !text.value.trim()) return showToast('Please enter some text');
+  if (!window.speechSynthesis) return showToast('TTS not supported in your browser');
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text.value.trim());
+  const voiceSelect = document.getElementById('ttsVoice');
+  const speedRange = document.getElementById('ttsSpeed');
+  if (voiceSelect) {
+    const voices = window.speechSynthesis.getVoices();
+    utter.voice = voices[voiceSelect.value] || null;
   }
-  populateVoices();
-  if (speechSynthesis.onvoiceschanged !== undefined) {
-    speechSynthesis.onvoiceschanged = populateVoices;
+  utter.rate = speedRange ? parseFloat(speedRange.value) : 1;
+  window.speechSynthesis.speak(utter);
+  showToast('Speaking...');
+}
+
+function stopSpeech() {
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+    showToast('Stopped');
   }
+}
 
-  ttsBtn.addEventListener('click', () => {
-    if (!ttsText.value.trim()) return;
-    speechSynthesis.cancel();
-    const utt = new SpeechSynthesisUtterance(ttsText.value);
-    if (ttsRate) utt.rate = parseFloat(ttsRate.value) || 1;
-    if (ttsPitch) utt.pitch = parseFloat(ttsPitch.value) || 1;
-    if (ttsVoice) {
-      const voices = speechSynthesis.getVoices();
-      utt.voice = voices[parseInt(ttsVoice.value)] || null;
+window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined &&
+  (window.speechSynthesis.onvoiceschanged = populateTTSVoices);
+
+function populateTTSVoices() {
+  const voiceSelect = document.getElementById('ttsVoice');
+  if (!voiceSelect) return;
+  const voices = window.speechSynthesis.getVoices();
+  voiceSelect.innerHTML = '';
+  voices.forEach((v, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${v.name} (${v.lang})`;
+    voiceSelect.appendChild(opt);
+  });
+}
+
+// ===== COLOR PICKER =====
+function updateColor() {
+  const colorInput = document.getElementById('colorInput');
+  if (!colorInput) return;
+  const hex = colorInput.value;
+  const swatch = document.getElementById('colorSwatch');
+  if (swatch) swatch.style.background = hex;
+  const hexOut = document.getElementById('hexOutput');
+  if (hexOut) hexOut.textContent = hex.toUpperCase();
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  const rgbOut = document.getElementById('rgbOutput');
+  if (rgbOut) rgbOut.textContent = `rgb(${r}, ${g}, ${b})`;
+  const max=Math.max(r,g,b)/255, min=Math.min(r,g,b)/255;
+  const l=(max+min)/2;
+  let s=0, h=0;
+  if (max !== min) {
+    const d=max-min;
+    s=l>0.5?d/(2-max-min):d/(max+min);
+    switch(max*255) {
+      case r: h=((g-b)/255/d+(g<b?6:0))/6; break;
+      case g: h=((b-r)/255/d+2)/6; break;
+      default: h=((r-g)/255/d+4)/6;
     }
-    speechSynthesis.speak(utt);
-  });
-
-  ttsStop && ttsStop.addEventListener('click', () => speechSynthesis.cancel());
+  }
+  const hslOut = document.getElementById('hslOutput');
+  if (hslOut) hslOut.textContent = `hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
 }
 
-// QR live size preview
-const qrSize = document.getElementById('qr-size');
-if (qrSize) {
-  qrSize.addEventListener('input', () => {
-    const d = document.getElementById('qr-size_val');
-    if (d) d.textContent = qrSize.value;
-  });
-}
-
-// Unit converter - populate unit dropdowns based on category
-const unitCat = document.getElementById('unit-category');
-const unitFrom = document.getElementById('unit-from');
-const unitTo = document.getElementById('unit-to');
-const unitSets = {
-  length: ['mm', 'cm', 'm', 'km', 'inch', 'foot', 'yard', 'mile'],
-  weight: ['mg', 'g', 'kg', 'ton', 'oz', 'lb'],
-  temperature: ['celsius', 'fahrenheit', 'kelvin'],
-  volume: ['ml', 'l', 'gallon', 'quart', 'pint', 'cup', 'fl_oz'],
-  speed: ['kmh', 'mph', 'ms', 'knot']
+// ===== UNIT CONVERTER =====
+const unitData = {
+  length: {
+    units: ['Meter','Kilometer','Centimeter','Millimeter','Mile','Yard','Foot','Inch'],
+    toM: [1,1000,0.01,0.001,1609.34,0.9144,0.3048,0.0254]
+  },
+  weight: {
+    units: ['Kilogram','Gram','Milligram','Pound','Ounce','Ton'],
+    toM: [1,0.001,0.000001,0.453592,0.0283495,1000]
+  },
+  temperature: { units: ['Celsius','Fahrenheit','Kelvin'], toM: null },
+  volume: {
+    units: ['Liter','Milliliter','Gallon (US)','Quart','Pint','Cup','Fluid Ounce'],
+    toM: [1,0.001,3.78541,0.946353,0.473176,0.236588,0.0295735]
+  },
+  speed: {
+    units: ['m/s','km/h','mph','knot'],
+    toM: [1,0.277778,0.44704,0.514444]
+  }
 };
-if (unitCat && unitFrom && unitTo) {
-  function updateUnits() {
-    const cat = unitCat.value;
-    const units = unitSets[cat] || [];
-    unitFrom.innerHTML = units.map(u => `<option value="${u}">${u}</option>`).join('');
-    unitTo.innerHTML = units.map((u, i) => `<option value="${u}" ${i === 1 ? 'selected' : ''}>${u}</option>`).join('');
-  }
-  unitCat.addEventListener('change', updateUnits);
-  updateUnits();
+
+function populateUnitSelects() {
+  const typeEl = document.getElementById('unitType');
+  if (!typeEl) return;
+  const type = typeEl.value;
+  const data = unitData[type];
+  if (!data) return;
+  ['fromUnit','toUnit'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = data.units.map((u,j) => `<option value="${j}"${j===i?'selected':''}>${u}</option>`).join('');
+  });
+  convertUnit();
 }
+
+function convertUnit() {
+  const typeEl = document.getElementById('unitType');
+  if (!typeEl) return;
+  const type = typeEl.value;
+  const val = parseFloat(document.getElementById('fromValue')?.value) || 0;
+  const from = parseInt(document.getElementById('fromUnit')?.value) || 0;
+  const to = parseInt(document.getElementById('toUnit')?.value) || 0;
+  const data = unitData[type];
+  if (!data) return;
+  let result;
+  if (type === 'temperature') {
+    const toCelsius = [v=>v, v=>(v-32)*5/9, v=>v-273.15];
+    const fromCelsius = [v=>v, v=>v*9/5+32, v=>v+273.15];
+    result = fromCelsius[to](toCelsius[from](val));
+  } else {
+    result = val * data.toM[from] / data.toM[to];
+  }
+  const out = document.getElementById('unitResult');
+  if (out) out.textContent = `${val} ${data.units[from]} = ${parseFloat(result.toFixed(6))} ${data.units[to]}`;
+}
+
+// ===== INVOICE GENERATOR =====
+function addInvoiceItem() {
+  const tbody = document.getElementById('invoiceItems');
+  if (!tbody) return;
+  const row = document.createElement('tr');
+  row.innerHTML = `<td><input type="text" placeholder="Item description" class="inv-desc"></td><td><input type="number" value="1" min="1" class="inv-qty" oninput="calcInvoice()"></td><td><input type="number" value="0.00" step="0.01" min="0" class="inv-price" oninput="calcInvoice()"></td><td style="text-align:right;font-weight:600" class="inv-total">0.00</td><td><button type="button" onclick="this.closest('tr').remove();calcInvoice()" style="background:none;border:none;color:#EF4444;cursor:pointer;font-size:18px">&times;</button></td>`;
+  tbody.appendChild(row);
+  calcInvoice();
+}
+
+function calcInvoice() {
+  let subtotal = 0;
+  document.querySelectorAll('#invoiceItems tr').forEach(row => {
+    const qty = parseFloat(row.querySelector('.inv-qty')?.value) || 0;
+    const price = parseFloat(row.querySelector('.inv-price')?.value) || 0;
+    const total = qty * price;
+    const td = row.querySelector('.inv-total');
+    if (td) td.textContent = total.toFixed(2);
+    subtotal += total;
+  });
+  const taxRate = parseFloat(document.getElementById('invTax')?.value) || 0;
+  const tax = subtotal * taxRate / 100;
+  const grand = subtotal + tax;
+  const st = document.getElementById('invSubtotal');
+  const tx = document.getElementById('invTaxAmt');
+  const gr = document.getElementById('invGrand');
+  if (st) st.textContent = subtotal.toFixed(2);
+  if (tx) tx.textContent = tax.toFixed(2);
+  if (gr) gr.textContent = grand.toFixed(2);
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  populateTTSVoices();
+  populateUnitSelects();
+  updateColor();
+});

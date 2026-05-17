@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}PDF Merger - Free Online | ANS Tools{% endblock %}
+{% block description %}Merge multiple PDF files into one online for free. Easy PDF combiner. No signup, no watermark.{% endblock %}
+{% block keywords %}pdf merger, merge pdf online, combine pdf files, pdf combiner{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/pdf-merger{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Merger","url":"https://anstools.xyz/tools/pdf-merger","description":"Merge multiple PDF files into one online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>PDF Merger
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>PDF Merger</h1>
+      <p>Combine multiple PDF files into one document. Fast and free.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Upload PDF Files (select 2 or more)</label>
+        <input type="file" name="pdfs" accept="application/pdf" multiple required style="padding:10px 16px;">
+        <p style="font-size:13px;color:#94A3B8;margin-top:6px;">Hold Ctrl/Cmd to select multiple PDFs. They will be merged in the order selected.</p>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Merge PDFs</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area">
+          <div class="alert alert-success">{{ result.count }} PDF files merged successfully.</div>
+          <div class="download-area">
+            <a href="data:application/pdf;base64,{{ result.b64 }}" download="merged.pdf" class="btn btn-success">Download Merged PDF</a>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>Merge two or more PDF files into a single document for free. Our online PDF merger preserves all content, formatting, and page order. Perfect for combining reports, presentations, contracts, or any PDF documents.</p>
+    <h2>How to Merge PDF Files</h2>
+    <ol>
+      <li>Click the upload field and select your PDF files (hold Ctrl/Cmd for multiple)</li>
+      <li>Files will merge in the order you select them</li>
+      <li>Click "Merge PDFs" to process</li>
+      <li>Download the merged PDF document</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

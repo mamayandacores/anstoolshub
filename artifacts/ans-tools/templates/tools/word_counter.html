@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Word Counter - Free Online | ANS Tools{% endblock %}
+{% block description %}Count words, characters, sentences, and paragraphs online for free. Get reading time and top keywords instantly.{% endblock %}
+{% block keywords %}word counter, character counter, count words online, word count tool{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/word-counter{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Word Counter","url":"https://anstools.xyz/tools/word-counter","description":"Count words, characters, sentences and paragraphs online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Word Counter
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="15" y2="18"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>Word Counter</h1>
+      <p>Count words, characters, sentences, paragraphs, and reading time instantly.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Enter or paste your text</label>
+        <textarea name="text" rows="8" placeholder="Start typing or paste your text here...">{% if result and result.text %}{{ result.text }}{% endif %}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Count Words</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area" style="margin-top:24px;">
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-num">{{ result.words }}</div><div class="stat-label">Words</div></div>
+            <div class="stat-card"><div class="stat-num">{{ result.characters }}</div><div class="stat-label">Characters</div></div>
+            <div class="stat-card"><div class="stat-num">{{ result.characters_no_spaces }}</div><div class="stat-label">Chars (no spaces)</div></div>
+            <div class="stat-card"><div class="stat-num">{{ result.sentences }}</div><div class="stat-label">Sentences</div></div>
+            <div class="stat-card"><div class="stat-num">{{ result.paragraphs }}</div><div class="stat-label">Paragraphs</div></div>
+            <div class="stat-card"><div class="stat-num">{{ result.reading_time }} min</div><div class="stat-label">Reading Time</div></div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="result-row"><span class="result-label">Speaking Time</span><span class="result-value">{{ result.speaking_time }} min</span></div>
+            {% if result.top_keywords %}
+            <div style="margin-top:16px;">
+              <p style="font-size:14px;font-weight:600;color:#374151;margin-bottom:10px;">Top Keywords</p>
+              {% for word, count in result.top_keywords %}
+              <span style="display:inline-block;background:#EFF6FF;color:#2563EB;padding:4px 10px;border-radius:6px;font-size:13px;font-weight:500;margin:3px;">{{ word }} ({{ count }})</span>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>The ANS Tools word counter instantly analyzes your text and provides comprehensive statistics including word count, character count, sentence count, paragraphs, and estimated reading and speaking times. It also identifies the most frequently used keywords in your text.</p>
+    <h2>How to Use the Word Counter</h2>
+    <ol>
+      <li>Type or paste your text into the text area above</li>
+      <li>Click "Count Words" to analyze your text</li>
+      <li>View detailed statistics including words, characters, sentences, and paragraphs</li>
+      <li>See estimated reading time and top keywords</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

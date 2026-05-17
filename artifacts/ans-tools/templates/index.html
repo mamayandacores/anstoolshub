@@ -1,0 +1,341 @@
+{% extends "base.html" %}
+{% block title %}ANS Tools - Free Online Tools for Everyone{% endblock %}
+{% block description %}25+ free online tools for images, PDF, text, calculators, converters and more. No signup required. Works on any device.{% endblock %}
+{% block keywords %}free online tools, image compressor, pdf merger, word counter, calculator, unit converter{% endblock %}
+{% block canonical %}https://anstools.xyz{% endblock %}
+{% block og_title %}ANS Tools - Free Online Tools for Everyone{% endblock %}
+{% block og_description %}25+ free online tools. No signup. Works on any device.{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ANS Tools","url":"https://anstools.xyz","description":"25+ free online tools for images, PDF, text, calculators, converters and more.","potentialAction":{"@type":"SearchAction","target":"https://anstools.xyz/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Free Online Tools for Everyone</h1>
+  <p class="hero-sub">25+ free tools. No signup required. Works on any device.</p>
+
+  <div class="search-wrap">
+    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="tool-search" placeholder="Search 25+ tools..." autocomplete="off">
+  </div>
+
+  <div class="category-pills">
+    <button class="pill active" data-cat="all">All</button>
+    <button class="pill" data-cat="images">Images</button>
+    <button class="pill" data-cat="pdf">PDF</button>
+    <button class="pill" data-cat="text">Text</button>
+    <button class="pill" data-cat="calculators">Calculators</button>
+    <button class="pill" data-cat="converters">Converters</button>
+    <button class="pill" data-cat="downloaders">Downloaders</button>
+  </div>
+</section>
+
+<section class="tools-section" id="tools">
+  <div class="tools-grid">
+
+    <!-- Image Compressor -->
+    <a href="/tools/image-compressor" class="card card-hover tool-card" data-name="image compressor" data-category="images">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Image Compressor</h3>
+        <p>Reduce image file size without losing quality. Supports JPG and PNG.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Image Resizer -->
+    <a href="/tools/image-resizer" class="card card-hover tool-card" data-name="image resizer" data-category="images">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Image Resizer</h3>
+        <p>Resize images to any dimension. Maintain aspect ratio option.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Image to PDF -->
+    <a href="/tools/image-to-pdf" class="card card-hover tool-card" data-name="image to pdf" data-category="images">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Image to PDF</h3>
+        <p>Convert multiple images into a single PDF document instantly.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- JPG to PNG -->
+    <a href="/tools/jpg-to-png" class="card card-hover tool-card" data-name="jpg to png jpeg to png" data-category="images">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>JPG to PNG</h3>
+        <p>Convert JPEG images to PNG format with transparency support.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- PNG to JPG -->
+    <a href="/tools/png-to-jpg" class="card card-hover tool-card" data-name="png to jpg png to jpeg" data-category="images">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="21 15 16 10 5 21"/><path d="M17 3l4 4-4 4"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>PNG to JPG</h3>
+        <p>Convert PNG images to JPG. Transparent backgrounds become white.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- PDF Merger -->
+    <a href="/tools/pdf-merger" class="card card-hover tool-card" data-name="pdf merger combine merge pdf" data-category="pdf">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>PDF Merger</h3>
+        <p>Combine multiple PDF files into one document. Free and fast.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Word Counter -->
+    <a href="/tools/word-counter" class="card card-hover tool-card" data-name="word counter character counter" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="15" y2="18"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Word Counter</h3>
+        <p>Count words, characters, sentences, paragraphs and reading time.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Case Converter -->
+    <a href="/tools/case-converter" class="card card-hover tool-card" data-name="case converter uppercase lowercase title case" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Case Converter</h3>
+        <p>Convert text to UPPERCASE, lowercase, Title Case, or Sentence case.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Base64 -->
+    <a href="/tools/base64" class="card card-hover tool-card" data-name="base64 encoder decoder encode decode" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Base64 Encoder/Decoder</h3>
+        <p>Encode and decode Base64 strings instantly. Simple and accurate.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- URL Encoder -->
+    <a href="/tools/url-encoder" class="card card-hover tool-card" data-name="url encoder decoder percent encode" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>URL Encoder/Decoder</h3>
+        <p>Encode and decode URLs. Percent-encode special characters.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Age Calculator -->
+    <a href="/tools/age-calculator" class="card card-hover tool-card" data-name="age calculator birthday" data-category="calculators">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Age Calculator</h3>
+        <p>Calculate exact age in years, months, days. Find days to birthday.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- BMI Calculator -->
+    <a href="/tools/bmi-calculator" class="card card-hover tool-card" data-name="bmi calculator body mass index" data-category="calculators">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>BMI Calculator</h3>
+        <p>Calculate Body Mass Index. Metric and imperial units supported.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Percentage Calculator -->
+    <a href="/tools/percentage-calculator" class="card card-hover tool-card" data-name="percentage calculator percent" data-category="calculators">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Percentage Calculator</h3>
+        <p>Find percentages, percentage change, and percentage of numbers.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Unit Converter -->
+    <a href="/tools/unit-converter" class="card card-hover tool-card" data-name="unit converter length weight temperature volume speed" data-category="converters">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Unit Converter</h3>
+        <p>Convert length, weight, temperature, volume, and speed units.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Random Number -->
+    <a href="/tools/random-number" class="card card-hover tool-card" data-name="random number generator" data-category="calculators">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Random Number Generator</h3>
+        <p>Generate random numbers with custom range and quantity.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Text to Speech -->
+    <a href="/tools/text-to-speech" class="card card-hover tool-card" data-name="text to speech tts voice" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Text to Speech</h3>
+        <p>Convert text to audio using your browser's built-in voices.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- QR Generator -->
+    <a href="/tools/qr-generator" class="card card-hover tool-card" data-name="qr code generator qr maker" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>QR Code Generator</h3>
+        <p>Create QR codes for URLs, text, or any content. Download as PNG.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- EMI Calculator -->
+    <a href="/tools/emi-calculator" class="card card-hover tool-card" data-name="emi calculator loan monthly installment" data-category="calculators">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>EMI Calculator</h3>
+        <p>Calculate loan EMI, total interest, and get amortization schedule.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Tip Calculator -->
+    <a href="/tools/tip-calculator" class="card card-hover tool-card" data-name="tip calculator bill splitter" data-category="calculators">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 9V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2m2 4h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2zm7-5a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Tip Calculator</h3>
+        <p>Calculate tip amount and split bills between multiple people.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Invoice Generator -->
+    <a href="/tools/invoice-generator" class="card card-hover tool-card" data-name="invoice generator pdf invoice maker" data-category="pdf">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Invoice Generator</h3>
+        <p>Create professional PDF invoices with items, tax, and totals.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Password Generator -->
+    <a href="/tools/password-generator" class="card card-hover tool-card" data-name="password generator strong password secure" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Password Generator</h3>
+        <p>Generate strong, secure passwords with custom length and characters.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Color Picker -->
+    <a href="/tools/color-picker" class="card card-hover tool-card" data-name="color picker hex rgb hsl converter" data-category="converters">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Color Picker</h3>
+        <p>Pick colors and convert between HEX, RGB, HSL, and HSV formats.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Meta Tag Generator -->
+    <a href="/tools/meta-tag-generator" class="card card-hover tool-card" data-name="meta tag generator seo og twitter card" data-category="text">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Meta Tag Generator</h3>
+        <p>Generate SEO meta tags with Open Graph and Twitter Card support.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- TikTok Downloader -->
+    <a href="/tools/tiktok-downloader" class="card card-hover tool-card" data-name="tiktok downloader download tiktok video" data-category="downloaders">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>TikTok Downloader</h3>
+        <p>Download TikTok videos without watermark. Paste URL and download.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+    <!-- Instagram Downloader -->
+    <a href="/tools/instagram-downloader" class="card card-hover tool-card" data-name="instagram downloader download instagram video photo" data-category="downloaders">
+      <div class="tool-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+      </div>
+      <div class="tool-card-body">
+        <h3>Instagram Downloader</h3>
+        <p>Download Instagram videos and photos. Just paste the post URL.</p>
+      </div>
+      <span class="btn btn-primary btn-full">Use Tool</span>
+    </a>
+
+  </div>
+  <div class="no-results" id="no-results">No tools found matching your search. Try a different keyword.</div>
+</section>
+{% endblock %}

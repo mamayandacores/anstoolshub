@@ -1,0 +1,22 @@
+kind = "web"
+previewPath = "/"
+title = "ANS Tools"
+version = "1.0.0"
+id = "artifacts/ans-tools"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20563
+
+[services.development]
+run = "python3 app.py"
+
+[services.env]
+PORT = "20563"
+BASE_PATH = "/"

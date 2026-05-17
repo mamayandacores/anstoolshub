@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}URL Encoder/Decoder - Free Online | ANS Tools{% endblock %}
+{% block description %}Encode and decode URLs online for free. Percent-encode special characters in URLs instantly.{% endblock %}
+{% block keywords %}url encoder decoder, url encode online, percent encoding, url decode{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/url-encoder{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"URL Encoder Decoder","url":"https://anstools.xyz/tools/url-encoder","description":"Encode and decode URLs online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>URL Encoder/Decoder
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>URL Encoder / Decoder</h1>
+      <p>Percent-encode URLs or decode encoded URL strings instantly.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Input</label>
+        <textarea name="text" rows="4" placeholder="Enter URL or text to encode / encoded URL to decode..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Action</label>
+        <div style="display:flex;gap:16px;">
+          <label class="radio-row"><input type="radio" name="action" value="encode" checked> Encode URL</label>
+          <label class="radio-row"><input type="radio" name="action" value="decode"> Decode URL</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Convert</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area">
+          <h3>{{ result.action | title }} Output</h3>
+          <div class="output-wrap">
+            <div class="code-output" id="url-output">{{ result.output }}</div>
+            <button class="copy-btn" onclick="copyText(document.getElementById('url-output').textContent, this)">Copy</button>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>URL encoding (percent-encoding) replaces special characters in a URL with a % sign followed by two hexadecimal digits. This is essential for safely transmitting data in URLs, especially for query strings containing spaces or special characters.</p>
+    <h2>How to Encode or Decode a URL</h2>
+    <ol>
+      <li>Paste your URL or text into the input area</li>
+      <li>Select "Encode URL" to percent-encode it, or "Decode URL" to reverse the encoding</li>
+      <li>Click "Convert"</li>
+      <li>Copy the result with the Copy button</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

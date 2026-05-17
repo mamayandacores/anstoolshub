@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Base64 Encoder/Decoder - Free Online | ANS Tools{% endblock %}
+{% block description %}Encode and decode Base64 online for free. Instant Base64 encoding and decoding tool. No signup required.{% endblock %}
+{% block keywords %}base64 encoder decoder, base64 encode online, base64 decode online, base64 converter{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/base64{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 Encoder Decoder","url":"https://anstools.xyz/tools/base64","description":"Encode and decode Base64 online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Base64 Encoder/Decoder
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>Base64 Encoder / Decoder</h1>
+      <p>Encode plain text to Base64 or decode Base64 strings back to text.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Input Text</label>
+        <textarea name="text" rows="6" placeholder="Enter text to encode or Base64 string to decode..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Action</label>
+        <div style="display:flex;gap:16px;">
+          <label class="radio-row"><input type="radio" name="action" value="encode" checked> Encode to Base64</label>
+          <label class="radio-row"><input type="radio" name="action" value="decode"> Decode from Base64</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Convert</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area">
+          <h3>{{ result.action | title }} Output</h3>
+          <div class="output-wrap">
+            <div class="code-output" id="base64-output">{{ result.output }}</div>
+            <button class="copy-btn" onclick="copyText(document.getElementById('base64-output').textContent, this)">Copy</button>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>Base64 is an encoding scheme that converts binary data into a text string using 64 printable ASCII characters. It's commonly used in web development for embedding images, encoding authentication credentials, and data transmission in APIs.</p>
+    <h2>How to Encode or Decode Base64</h2>
+    <ol>
+      <li>Enter your plain text or Base64 string in the input area</li>
+      <li>Select "Encode to Base64" or "Decode from Base64"</li>
+      <li>Click "Convert" to process your input</li>
+      <li>Copy the result using the Copy button</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

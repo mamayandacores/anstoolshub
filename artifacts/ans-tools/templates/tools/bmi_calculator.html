@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}BMI Calculator - Free Online | ANS Tools{% endblock %}
+{% block description %}Calculate your Body Mass Index (BMI) online for free. Metric and imperial units. Get your BMI category instantly.{% endblock %}
+{% block keywords %}bmi calculator, body mass index calculator, bmi calculator online, healthy weight{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/bmi-calculator{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","url":"https://anstools.xyz/tools/bmi-calculator","description":"Calculate BMI online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>BMI Calculator
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>BMI Calculator</h1>
+      <p>Calculate your Body Mass Index. Supports metric and imperial units.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Unit System</label>
+        <div style="display:flex;gap:20px;">
+          <label class="radio-row"><input type="radio" name="unit" value="metric" checked> Metric (kg, cm)</label>
+          <label class="radio-row"><input type="radio" name="unit" value="imperial"> Imperial (lb, ft/in)</label>
+        </div>
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label>Weight (kg or lb)</label>
+          <input type="number" name="weight" placeholder="70" min="1" step="0.1" required>
+        </div>
+        <div class="form-group" id="height-metric">
+          <label>Height (cm)</label>
+          <input type="number" name="height" placeholder="175" min="1" step="0.1">
+        </div>
+      </div>
+      <div class="form-row form-row-2" id="height-imperial" style="display:none;">
+        <div class="form-group">
+          <label>Height (feet)</label>
+          <input type="number" name="height_ft" placeholder="5" min="1" max="9" step="1">
+        </div>
+        <div class="form-group">
+          <label>Height (inches)</label>
+          <input type="number" name="height_in" placeholder="9" min="0" max="11" step="1">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <span class="btn-text">Calculate BMI</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area" style="margin-top:24px;">
+          <div style="text-align:center;padding-bottom:24px;border-bottom:1px solid #E2E8F0;">
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:56px;font-weight:700;color:{{ result.color }};line-height:1;">{{ result.bmi }}</div>
+            <div style="font-size:20px;font-weight:600;color:{{ result.color }};margin-top:6px;">{{ result.category }}</div>
+          </div>
+          <div style="margin-top:20px;">
+            <p style="font-size:13px;color:#94A3B8;margin-bottom:8px;">BMI Scale</p>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+              <div style="text-align:center;padding:10px 8px;background:#FEF3C7;border-radius:8px;"><div style="font-size:12px;font-weight:600;color:#92400E;">Underweight</div><div style="font-size:12px;color:#78350F;">&lt; 18.5</div></div>
+              <div style="text-align:center;padding:10px 8px;background:#D1FAE5;border-radius:8px;"><div style="font-size:12px;font-weight:600;color:#065F46;">Normal</div><div style="font-size:12px;color:#064E3B;">18.5–24.9</div></div>
+              <div style="text-align:center;padding:10px 8px;background:#FEF3C7;border-radius:8px;"><div style="font-size:12px;font-weight:600;color:#92400E;">Overweight</div><div style="font-size:12px;color:#78350F;">25–29.9</div></div>
+              <div style="text-align:center;padding:10px 8px;background:#FEE2E2;border-radius:8px;"><div style="font-size:12px;font-weight:600;color:#991B1B;">Obese</div><div style="font-size:12px;color:#7F1D1D;">&ge; 30</div></div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>BMI (Body Mass Index) is a measure of body fat based on height and weight. It is used by healthcare professionals as a screening tool to identify potential weight problems. This calculator supports both metric and imperial units.</p>
+    <h2>How to Calculate BMI</h2>
+    <ol>
+      <li>Select metric (kg, cm) or imperial (lb, ft/in) units</li>
+      <li>Enter your weight and height</li>
+      <li>Click "Calculate BMI" to see your result and category</li>
+    </ol>
+  </div>
+</div>
+<script>
+document.querySelectorAll('input[name="unit"]').forEach(r => {
+  r.addEventListener('change', function() {
+    document.getElementById('height-metric').style.display = this.value === 'metric' ? '' : 'none';
+    document.getElementById('height-imperial').style.display = this.value === 'imperial' ? '' : 'none';
+  });
+});
+</script>
+{% endblock %}

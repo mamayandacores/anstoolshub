@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}TikTok Downloader - Free Online | ANS Tools{% endblock %}
+{% block description %}Download TikTok videos without watermark online for free. Just paste the TikTok video URL and download.{% endblock %}
+{% block keywords %}tiktok downloader, download tiktok video, tiktok without watermark, save tiktok{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/tiktok-downloader{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TikTok Downloader","url":"https://anstools.xyz/tools/tiktok-downloader","description":"Download TikTok videos without watermark online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>TikTok Downloader
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>TikTok Downloader</h1>
+      <p>Download TikTok videos without watermark. Paste the video URL below.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <div class="alert" style="background:#FFF7ED;border:1px solid #FED7AA;color:#92400E;margin-bottom:20px;">
+      Requires a RapidAPI key in the server environment variable <code style="font-family:'JetBrains Mono',monospace;font-size:13px;">RAPIDAPI_KEY</code>. See the setup instructions below.
+    </div>
+    <form method="POST">
+      <div class="form-group">
+        <label>TikTok Video URL</label>
+        <input type="url" name="url" placeholder="https://www.tiktok.com/@user/video/123..." value="{% if result and not result.error %}{{ request.form.get('url','') }}{% endif %}" required>
+        <p style="font-size:13px;color:#94A3B8;margin-top:6px;">Copy the share link from the TikTok app or website</p>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <span class="btn-text">Download Video</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area" style="margin-top:24px;">
+          {% if result.thumbnail %}
+          <img src="{{ result.thumbnail }}" alt="Video thumbnail" style="max-width:300px;border-radius:10px;margin-bottom:16px;border:1px solid #E2E8F0;">
+          {% endif %}
+          <div class="result-row"><span class="result-label">Title</span><span class="result-value" style="font-size:14px;max-width:400px;text-align:right;">{{ result.title }}</span></div>
+          {% if result.author %}<div class="result-row"><span class="result-label">Author</span><span class="result-value">@{{ result.author }}</span></div>{% endif %}
+          <div class="download-area">
+            <a href="{{ result.video_url }}" download="tiktok-video.mp4" target="_blank" rel="noopener" class="btn btn-success">Download MP4 (No Watermark)</a>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>The TikTok Downloader lets you save TikTok videos without the watermark. Simply paste the TikTok video URL and download the MP4 file. This tool requires a RapidAPI key for the TikTok Video No Watermark API.</p>
+    <h2>Setup: Adding Your RapidAPI Key</h2>
+    <ol>
+      <li>Create a free account at <strong>rapidapi.com</strong></li>
+      <li>Search for "TikTok Video No Watermark2" and subscribe to the free tier</li>
+      <li>Copy your RapidAPI key</li>
+      <li>Set the environment variable <code style="font-family:'JetBrains Mono',monospace;background:#F1F5F9;padding:2px 6px;border-radius:4px;">RAPIDAPI_KEY</code> in your Replit Secrets</li>
+    </ol>
+    <h2>How to Download TikTok Videos</h2>
+    <ol>
+      <li>Open TikTok and find the video you want to download</li>
+      <li>Tap Share and copy the link</li>
+      <li>Paste the link into the field above and click "Download Video"</li>
+      <li>Click the download button to save the MP4</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

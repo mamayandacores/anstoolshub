@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Instagram Downloader - Free Online | ANS Tools{% endblock %}
+{% block description %}Download Instagram videos and photos online for free. Paste the Instagram post URL and download instantly.{% endblock %}
+{% block keywords %}instagram downloader, download instagram video, instagram photo downloader, save instagram{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/instagram-downloader{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Instagram Downloader","url":"https://anstools.xyz/tools/instagram-downloader","description":"Download Instagram videos and photos online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Instagram Downloader
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>Instagram Downloader</h1>
+      <p>Download Instagram videos and photos. Just paste the post URL.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <div class="alert" style="background:#FFF7ED;border:1px solid #FED7AA;color:#92400E;margin-bottom:20px;">
+      Requires a RapidAPI key in the server environment variable <code style="font-family:'JetBrains Mono',monospace;font-size:13px;">RAPIDAPI_KEY</code>. See setup instructions below.
+    </div>
+    <form method="POST">
+      <div class="form-group">
+        <label>Instagram Post URL</label>
+        <input type="url" name="url" placeholder="https://www.instagram.com/p/..." required>
+        <p style="font-size:13px;color:#94A3B8;margin-top:6px;">Works with posts, reels, and stories. The post must be public.</p>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <span class="btn-text">Download Media</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area" style="margin-top:24px;">
+          {% if result.thumbnail %}
+          <img src="{{ result.thumbnail }}" alt="Media preview" style="max-width:300px;border-radius:10px;margin-bottom:16px;border:1px solid #E2E8F0;">
+          {% endif %}
+          <div class="download-area">
+            <a href="{{ result.media }}" download target="_blank" rel="noopener" class="btn btn-success">Download {{ result.type | title if result.type else 'Media' }}</a>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>The Instagram Downloader lets you save Instagram videos, reels, and photos from public accounts. Paste the post URL to download the media. This tool requires a RapidAPI key for the Instagram Downloader API.</p>
+    <h2>Setup: Adding Your RapidAPI Key</h2>
+    <ol>
+      <li>Create a free account at <strong>rapidapi.com</strong></li>
+      <li>Search for "Instagram Downloader" and subscribe to the free tier</li>
+      <li>Copy your API key</li>
+      <li>Set the environment variable <code style="font-family:'JetBrains Mono',monospace;background:#F1F5F9;padding:2px 6px;border-radius:4px;">RAPIDAPI_KEY</code> in your Replit Secrets</li>
+    </ol>
+    <h2>How to Download Instagram Videos</h2>
+    <ol>
+      <li>Open Instagram and find the post or reel you want to download</li>
+      <li>Copy the post URL from your browser address bar (must be a public account)</li>
+      <li>Paste the URL above and click "Download Media"</li>
+      <li>Click the download button to save the file</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

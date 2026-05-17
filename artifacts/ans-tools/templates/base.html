@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ANS Tools{% endblock %}</title>
+  <meta name="description" content="{% block description %}Free online tools for everyone{% endblock %}">
+  <meta name="keywords" content="{% block keywords %}free online tools{% endblock %}">
+  <link rel="canonical" href="{% block canonical %}https://anstools.xyz{% endblock %}">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="ANS Tools">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}ANS Tools{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Free online tools for everyone{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}https://anstools.xyz{% endblock %}">
+  <meta property="og:image" content="https://anstools.xyz/static/og-image.png">
+  <meta property="og:site_name" content="ANS Tools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}ANS Tools{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_description %}Free online tools for everyone{% endblock %}">
+  <meta name="twitter:image" content="https://anstools.xyz/static/og-image.png">
+
+  <!-- Schema JSON-LD -->
+  {% block schema %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebSite","name":"ANS Tools","url":"https://anstools.xyz","description":"Free online tools for images, PDF, text, calculators, converters and more.","potentialAction":{"@type":"SearchAction","target":"https://anstools.xyz/?q={search_term_string}","query-input":"required name=search_term_string"}}
+  </script>
+  {% endblock %}
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <!-- Coolvetica via CDN -->
+  <style>
+    @font-face {
+      font-family: 'Coolvetica';
+      src: url('https://fonts.cdnfonts.com/s/14842/coolvetica rg.woff') format('woff');
+      font-weight: 400;
+      font-display: swap;
+    }
+  </style>
+
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">ANS Tools</a>
+      <nav class="nav-desktop">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/#tools" class="nav-link">Tools</a>
+        <a href="/about" class="nav-link">About</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="nav-mobile" id="nav-mobile">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/#tools" class="nav-link">Tools</a>
+      <a href="/about" class="nav-link">About</a>
+      <a href="/contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Ad Slot 1 -->
+  <div class="ad-container">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Ad Slot 2 -->
+  <div class="ad-container">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">ANS Tools</span>
+        <p class="footer-tagline">Free online tools for everyone</p>
+      </div>
+      <div class="footer-links">
+        <a href="/about">About</a>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        <a href="/disclaimer">Disclaimer</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2025 ANS Tools. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Ad Slot 3 -->
+  <div class="ad-container ad-footer">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- Cookie Consent -->
+  <div class="cookie-banner" id="cookie-banner">
+    <div class="cookie-inner">
+      <p>We use cookies for ads and analytics. By using this site you accept our <a href="/privacy-policy">Privacy Policy</a>.</p>
+      <div class="cookie-actions">
+        <a href="/privacy-policy" class="cookie-learn">Learn More</a>
+        <button class="btn btn-primary btn-sm" id="cookie-accept">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

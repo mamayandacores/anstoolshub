@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Unit Converter - Free Online | ANS Tools{% endblock %}
+{% block description %}Convert units online for free. Length, weight, temperature, volume, speed conversions. Fast and accurate.{% endblock %}
+{% block keywords %}unit converter, length converter, weight converter, temperature converter, speed converter{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/unit-converter{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Unit Converter","url":"https://anstools.xyz/tools/unit-converter","description":"Convert units online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>Unit Converter
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>Unit Converter</h1>
+      <p>Convert length, weight, temperature, volume, and speed units instantly.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Category</label>
+        <select name="category" id="unit-category">
+          <option value="length">Length</option>
+          <option value="weight">Weight</option>
+          <option value="temperature">Temperature</option>
+          <option value="volume">Volume</option>
+          <option value="speed">Speed</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Value</label>
+        <input type="number" name="value" placeholder="Enter value" step="any" required>
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label>From</label>
+          <select name="from_unit" id="unit-from"></select>
+        </div>
+        <div class="form-group">
+          <label>To</label>
+          <select name="to_unit" id="unit-to"></select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <span class="btn-text">Convert</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area" style="margin-top:24px;text-align:center;">
+          <p style="font-size:15px;color:#64748B;">{{ result.value }} {{ result.from_unit }} =</p>
+          <div style="font-family:'Space Grotesk',sans-serif;font-size:42px;font-weight:700;color:#2563EB;margin:8px 0;">{{ result.converted }}</div>
+          <p style="font-size:18px;color:#374151;font-weight:500;">{{ result.to_unit }}</p>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>The ANS Tools Unit Converter supports five categories: length (mm to miles), weight (mg to tons), temperature (Celsius, Fahrenheit, Kelvin), volume (ml to gallons), and speed (kmh to knots). All conversions are instant and accurate.</p>
+    <h2>How to Convert Units</h2>
+    <ol>
+      <li>Select the category (length, weight, temperature, volume, or speed)</li>
+      <li>Enter the value you want to convert</li>
+      <li>Select the "From" and "To" units</li>
+      <li>Click "Convert" to see the result</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

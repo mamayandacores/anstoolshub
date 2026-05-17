@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}QR Code Generator - Free Online | ANS Tools{% endblock %}
+{% block description %}Generate QR codes online for free. Create QR codes for URLs, text, contact info. Download as PNG instantly.{% endblock %}
+{% block keywords %}qr code generator, create qr code, free qr code maker, qr code from url{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/qr-generator{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://anstools.xyz/tools/qr-generator","description":"Generate QR codes online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>QR Code Generator
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>QR Code Generator</h1>
+      <p>Create QR codes for URLs, text, or any content. Download as PNG.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST">
+      <div class="form-group">
+        <label>Text or URL</label>
+        <input type="text" name="text" placeholder="https://example.com or any text..." value="{% if result and result.text %}{{ result.text }}{% endif %}" required>
+      </div>
+      <div class="form-group" style="max-width:200px;">
+        <label>Size: <span id="qr-size_val">10</span>px per module</label>
+        <input type="range" id="qr-size" name="size" min="5" max="20" value="10">
+      </div>
+      <button type="submit" class="btn btn-primary">
+        <span class="btn-text">Generate QR Code</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area" style="margin-top:24px;text-align:center;">
+          <img src="data:image/png;base64,{{ result.b64 }}" alt="QR Code" style="max-width:300px;border:1px solid #E2E8F0;border-radius:12px;padding:16px;background:#FFFFFF;margin:0 auto 16px;">
+          <div>
+            <a href="data:image/png;base64,{{ result.b64 }}" download="qrcode.png" class="btn btn-success">Download QR Code PNG</a>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>Generate QR codes instantly for any text, URL, phone number, email, or other data. QR codes can be scanned by any smartphone camera. Download as a high-resolution PNG image and use it anywhere — print, digital, or share online.</p>
+    <h2>How to Generate a QR Code</h2>
+    <ol>
+      <li>Enter the URL or text you want to encode</li>
+      <li>Adjust the size slider for larger or smaller QR code dimensions</li>
+      <li>Click "Generate QR Code"</li>
+      <li>Download the PNG image and use it as needed</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

@@ -1,44 +1,67 @@
-# [Project name]
+# ANS Tools
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A free online multi-tool website (anstools.xyz) offering 25+ browser-based utilities including image tools, PDF tools, text utilities, calculators, converters, and downloaders.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- Flask app auto-starts via the "ANS Tools" workflow
+- `python3 artifacts/ans-tools/app.py` — run manually (reads `PORT` env var, defaults to 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the Node.js API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- **Frontend/Backend**: Python 3.11, Flask 3.0, Jinja2 templates
+- **Image processing**: Pillow 10.2
+- **PDF**: fpdf2 2.7.6, PyPDF2 3.0.1
+- **QR codes**: qrcode 7.4.2
+- **Node.js API**: Express 5, Drizzle ORM, PostgreSQL
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/ans-tools/app.py` — Flask app with all 25+ tool routes
+- `artifacts/ans-tools/templates/` — Jinja2 HTML templates
+  - `base.html` — layout with nav, footer, AdSense placeholders, Google Analytics placeholder
+  - `index.html` — homepage with search, category pills, tool grid
+  - `tools/` — individual tool templates (25 tools)
+- `artifacts/ans-tools/static/css/style.css` — full design system (Coolvetica, DM Sans, Space Grotesk, JetBrains Mono)
+- `artifacts/ans-tools/static/js/main.js` — search, filter, TTS, copy, unit converter JS
+- `artifacts/ans-tools/requirements.txt` — Python dependencies
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Pure server-side rendering with Flask + Jinja2 — no build step needed, instant startup
+- All tool logic lives in `app.py` — easy to add/modify tools without touching frontend
+- RapidAPI key read from `RAPIDAPI_KEY` env var (for TikTok/Instagram downloaders)
+- AdSense placeholder uses `ca-pub-XXXXXXXXXXXXXXXX` — replace with real publisher ID
+- Google Analytics placeholder `G-XXXXXXXXXX` in base.html — replace with real ID
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+25+ free online tools organized into categories:
+- **Image Tools**: Compress, resize, convert (JPG↔PNG), image to PDF
+- **PDF Tools**: Merge PDFs, image to PDF
+- **Text Tools**: Word counter, case converter, base64 encode/decode, URL encode/decode
+- **Calculators**: Age, BMI, percentage, EMI loan, tip calculator
+- **Converters**: Unit converter, random number generator
+- **Generators**: QR code, password, invoice, meta tag generator
+- **Other**: Color picker, text to speech, TikTok downloader, Instagram downloader
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Clean white/minimal design using Coolvetica (headings), DM Sans (body), Space Grotesk (labels), JetBrains Mono (code)
+- AdSense and Google Analytics ready with placeholder IDs
+- Full SEO: meta tags, Open Graph, JSON-LD structured data, sitemap.xml, robots.txt
+- Mobile responsive
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Run `python3 -m pip install -r artifacts/ans-tools/requirements.txt` if Python packages are missing
+- TikTok/Instagram downloaders require `RAPIDAPI_KEY` env var to function
+- Replace `ca-pub-XXXXXXXXXXXXXXXX` in base.html with real AdSense publisher ID before going live
+- Replace `G-XXXXXXXXXX` in base.html with real Google Analytics measurement ID
 
 ## Pointers
 

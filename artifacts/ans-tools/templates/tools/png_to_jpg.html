@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}PNG to JPG Converter - Free Online | ANS Tools{% endblock %}
+{% block description %}Convert PNG to JPG online for free. Transparent PNG to white background JPG. Adjustable quality. No signup.{% endblock %}
+{% block keywords %}png to jpg, convert png to jpg, png to jpeg online, png jpg converter{% endblock %}
+{% block canonical %}https://anstools.xyz/tools/png-to-jpg{% endblock %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PNG to JPG Converter","url":"https://anstools.xyz/tools/png-to-jpg","description":"Convert PNG to JPG online for free.","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+{% endblock %}
+{% block content %}
+<div class="tool-page">
+  <div class="breadcrumb">
+    <a href="/">Home</a><span>/</span><a href="/#tools">Tools</a><span>/</span>PNG to JPG
+  </div>
+  <div class="tool-header">
+    <div class="tool-icon tool-icon-lg">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><polyline points="21 15 16 10 5 21"/><path d="M17 3l4 4-4 4"/></svg>
+    </div>
+    <div class="tool-header-text">
+      <h1>PNG to JPG Converter</h1>
+      <p>Convert PNG to JPG. Transparent backgrounds are converted to white.</p>
+    </div>
+  </div>
+  <hr class="tool-divider">
+
+  <div class="card">
+    <form method="POST" enctype="multipart/form-data">
+      <div class="form-group">
+        <label>Upload PNG Image (max 16MB)</label>
+        <input type="file" name="image" accept="image/png" required style="padding:10px 16px;">
+      </div>
+      <div class="form-group">
+        <label>Output Quality: <span id="quality_val">90</span>%</label>
+        <input type="range" id="quality" name="quality" min="30" max="99" value="90">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <span class="btn-text">Convert to JPG</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    {% if result %}
+      {% if result.error %}
+        <div class="alert alert-error" style="margin-top:20px;">{{ result.error }}</div>
+      {% else %}
+        <div class="result-area">
+          <h3>Converted JPG</h3>
+          <img class="img-preview" src="data:image/jpeg;base64,{{ result.b64 }}" alt="Converted JPG">
+          <div class="result-row">
+            <span class="result-label">Output Size</span>
+            <span class="result-value">{{ (result.new_size / 1024) | round(1) }} KB</span>
+          </div>
+          <div class="download-area">
+            <a href="data:image/jpeg;base64,{{ result.b64 }}" download="converted.jpg" class="btn btn-success">Download JPG</a>
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="seo-section">
+    <p>Convert PNG images to JPG format quickly and for free. JPG files are smaller and more widely supported for photography. Transparent areas in PNG files are converted to a white background in the output JPG.</p>
+    <h2>How to Convert PNG to JPG</h2>
+    <ol>
+      <li>Upload your PNG image file</li>
+      <li>Adjust the quality slider to balance file size and image quality</li>
+      <li>Click "Convert to JPG"</li>
+      <li>Download the resulting JPG file</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}

@@ -1,282 +1,243 @@
-// ===== HAMBURGER MENU =====
+/* ANS Tools – Main JS */
+'use strict';
+
+// ── Hamburger Menu ────────────────────────────────────────────────
 const hamburger = document.getElementById('hamburger');
 const mobileNav = document.getElementById('mobileNav');
-if (hamburger) {
+if (hamburger && mobileNav) {
   hamburger.addEventListener('click', () => {
     mobileNav.classList.toggle('open');
   });
+  document.addEventListener('click', e => {
+    if (!hamburger.contains(e.target) && !mobileNav.contains(e.target))
+      mobileNav.classList.remove('open');
+  });
 }
 
-// ===== TOOL SEARCH FILTER =====
+// ── Hero Search syncs to tool grid ───────────────────────────────
+const heroSearch = document.getElementById('heroSearch');
+const toolSearch = document.getElementById('toolSearch');
+if (heroSearch && toolSearch) {
+  heroSearch.addEventListener('input', () => {
+    toolSearch.value = heroSearch.value;
+    toolSearch.dispatchEvent(new Event('input'));
+    if (heroSearch.value.length > 0) {
+      const toolsSection = document.getElementById('tools');
+      if (toolsSection) toolsSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+}
+
+// ── Tool Search + Category Filter ────────────────────────────────
+const searchInput = document.getElementById('toolSearch');
+const filterBtns  = document.querySelectorAll('.filter-btn');
+const toolCards   = document.querySelectorAll('.tool-card[data-category]');
+let activeCategory = 'all';
+
 function filterTools() {
-  const query = document.getElementById('toolSearch').value.toLowerCase().trim();
-  const cards = document.querySelectorAll('.tool-card');
+  const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
   let visible = 0;
-  cards.forEach(card => {
-    const name = (card.getAttribute('data-name') || '').toLowerCase();
-    const show = name.includes(query);
-    card.style.display = show ? 'flex' : 'none';
+  toolCards.forEach(card => {
+    const nameMatch = (card.dataset.name || '').toLowerCase().includes(q);
+    const descMatch = (card.dataset.desc || '').toLowerCase().includes(q);
+    const catMatch  = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const show = (nameMatch || descMatch) && catMatch;
+    card.style.display = show ? '' : 'none';
     if (show) visible++;
   });
   const noResults = document.getElementById('noResults');
-  if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
+  if (noResults) noResults.style.display = visible === 0 ? '' : 'none';
 }
-
-// ===== CATEGORY FILTER =====
-function filterCategory(cat, btn) {
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const searchInput = document.getElementById('toolSearch');
-  if (searchInput) searchInput.value = '';
-  const cards = document.querySelectorAll('.tool-card');
-  let visible = 0;
-  cards.forEach(card => {
-    const cardCat = card.getAttribute('data-category') || '';
-    const show = cat === 'all' || cardCat === cat;
-    card.style.display = show ? 'flex' : 'none';
-    if (show) visible++;
+if (searchInput) searchInput.addEventListener('input', filterTools);
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCategory = btn.dataset.cat;
+    filterTools();
   });
-  const noResults = document.getElementById('noResults');
-  if (noResults) noResults.style.display = visible === 0 ? 'block' : 'none';
-}
-
-// ===== COOKIE CONSENT =====
-function acceptCookies() {
-  localStorage.setItem('cookieAccepted', '1');
-  const banner = document.getElementById('cookieBanner');
-  if (banner) banner.style.display = 'none';
-}
-window.addEventListener('load', () => {
-  if (localStorage.getItem('cookieAccepted')) {
-    const banner = document.getElementById('cookieBanner');
-    if (banner) banner.style.display = 'none';
-  }
 });
 
-// ===== BACK TO TOP =====
-const backToTop = document.getElementById('backToTop');
-if (backToTop) {
-  window.addEventListener('scroll', () => {
-    backToTop.classList.toggle('visible', window.scrollY > 300);
+// ── FAQ Accordion ─────────────────────────────────────────────────
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-question.open').forEach(ob => {
+      ob.classList.remove('open');
+      ob.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) { btn.classList.add('open'); answer.classList.add('open'); }
   });
-}
-
-// ===== HEADER SHADOW ON SCROLL =====
-window.addEventListener('scroll', () => {
-  const header = document.querySelector('header');
-  if (header) {
-    header.style.boxShadow = window.scrollY > 10 ? '0 2px 12px rgba(0,0,0,0.08)' : '';
-  }
 });
 
-// ===== TOAST NOTIFICATION =====
-function showToast(msg) {
+// ── Toast Notification ────────────────────────────────────────────
+function showToast(msg, duration = 2500) {
   const toast = document.getElementById('toast');
   if (!toast) return;
   toast.textContent = msg;
   toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 2200);
+  setTimeout(() => toast.classList.remove('show'), duration);
 }
+window.showToast = showToast;
 
-// ===== COPY TO CLIPBOARD =====
-function copyText(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!'));
-  } else {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
+// ── Copy to Clipboard ─────────────────────────────────────────────
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
     showToast('Copied to clipboard!');
-  }
-}
-
-// ===== RANGE SLIDER VALUE DISPLAY =====
-document.querySelectorAll('input[type="range"]').forEach(slider => {
-  const display = document.getElementById(slider.id + '_val') || document.getElementById(slider.id + 'Val');
-  if (display) {
-    display.textContent = slider.value;
-    slider.addEventListener('input', () => { display.textContent = slider.value; });
-  }
-});
-
-// ===== FORM LOADING STATE =====
-document.querySelectorAll('form').forEach(form => {
-  form.addEventListener('submit', () => {
-    const btn = form.querySelector('button[type="submit"]');
-    if (btn && !btn.dataset.noLoad) {
-      btn.disabled = true;
-      const spinner = btn.querySelector('.spinner');
-      if (spinner) spinner.style.display = 'inline-block';
+    if (btn) {
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Copied!';
+      setTimeout(() => { btn.innerHTML = orig; }, 2000);
     }
+  }).catch(() => showToast('Copy failed – please copy manually'));
+}
+document.querySelectorAll('[data-copy-target]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const el = document.getElementById(btn.dataset.copyTarget);
+    if (el) copyText(el.value || el.textContent.trim(), btn);
   });
 });
+document.querySelectorAll('[data-copy-text]').forEach(btn => {
+  btn.addEventListener('click', () => copyText(btn.dataset.copyText, btn));
+});
+window.copyText = copyText;
 
-// ===== TEXT TO SPEECH =====
+// ── Back to Top ───────────────────────────────────────────────────
+const btt = document.getElementById('backToTop');
+if (btt) {
+  window.addEventListener('scroll', () => btt.classList.toggle('visible', window.scrollY > 400), { passive: true });
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+// ── Cookie Banner ─────────────────────────────────────────────────
+const cookieBanner = document.getElementById('cookieBanner');
+if (cookieBanner && !localStorage.getItem('cookieAccepted')) {
+  cookieBanner.classList.add('visible');
+}
+function acceptCookies() {
+  localStorage.setItem('cookieAccepted', '1');
+  if (cookieBanner) cookieBanner.classList.remove('visible');
+}
+window.acceptCookies = acceptCookies;
+
+// ── Text to Speech ────────────────────────────────────────────────
 function speakText() {
   const text = document.getElementById('ttsText');
-  if (!text || !text.value.trim()) return showToast('Please enter some text');
-  if (!window.speechSynthesis) return showToast('TTS not supported in your browser');
+  if (!text || !text.value.trim()) { showToast('Please enter text first'); return; }
   window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text.value.trim());
-  const voiceSelect = document.getElementById('ttsVoice');
-  const speedRange = document.getElementById('ttsSpeed');
-  if (voiceSelect) {
+  const utt = new SpeechSynthesisUtterance(text.value);
+  const voice = document.getElementById('ttsVoice');
+  const speed = document.getElementById('ttsSpeed');
+  const pitch = document.getElementById('ttsPitch');
+  if (voice && window._ttsVoices && window._ttsVoices[voice.value]) utt.voice = window._ttsVoices[voice.value];
+  utt.rate  = speed ? parseFloat(speed.value) : 1;
+  utt.pitch = pitch ? parseFloat(pitch.value) : 1;
+  window.speechSynthesis.speak(utt);
+}
+function stopTTS() { window.speechSynthesis.cancel(); }
+window.speakText = speakText; window.stopTTS = stopTTS;
+if (typeof window.speechSynthesis !== 'undefined') {
+  const loadVoices = () => {
+    const sel = document.getElementById('ttsVoice');
+    if (!sel) return;
     const voices = window.speechSynthesis.getVoices();
-    utter.voice = voices[voiceSelect.value] || null;
-  }
-  utter.rate = speedRange ? parseFloat(speedRange.value) : 1;
-  window.speechSynthesis.speak(utter);
-  showToast('Speaking...');
+    window._ttsVoices = voices;
+    sel.innerHTML = voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+  };
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
 }
 
-function stopSpeech() {
-  if (window.speechSynthesis) {
-    window.speechSynthesis.cancel();
-    showToast('Stopped');
-  }
+// ── Suggestion Widget ─────────────────────────────────────────────
+async function submitSuggestion(toolSlug) {
+  const textarea = document.getElementById('suggestionText');
+  const emailEl  = document.getElementById('suggestionEmail');
+  const typeEl   = document.getElementById('suggestionType');
+  if (!textarea || !textarea.value.trim()) { showToast('Please enter a suggestion'); return; }
+  const btn = document.getElementById('suggestionSubmit');
+  if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+  try {
+    const res = await fetch('/api/suggest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tool_slug: toolSlug,
+        type: typeEl ? typeEl.value : 'suggestion',
+        suggestion: textarea.value.trim(),
+        email: emailEl ? emailEl.value.trim() : ''
+      })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      const s = document.getElementById('suggestionSuccess');
+      if (s) s.classList.add('visible');
+      if (textarea) textarea.value = '';
+      if (emailEl) emailEl.value = '';
+    } else showToast('Could not send. Try again.');
+  } catch { showToast('Network error. Try again.'); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = 'Send Suggestion'; } }
 }
+window.submitSuggestion = submitSuggestion;
 
-window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined &&
-  (window.speechSynthesis.onvoiceschanged = populateTTSVoices);
-
-function populateTTSVoices() {
-  const voiceSelect = document.getElementById('ttsVoice');
-  if (!voiceSelect) return;
-  const voices = window.speechSynthesis.getVoices();
-  voiceSelect.innerHTML = '';
-  voices.forEach((v, i) => {
-    const opt = document.createElement('option');
-    opt.value = i;
-    opt.textContent = `${v.name} (${v.lang})`;
-    voiceSelect.appendChild(opt);
-  });
+// ── Share ─────────────────────────────────────────────────────────
+function shareUrl(platform) {
+  const url   = encodeURIComponent(location.href);
+  const title = encodeURIComponent(document.title);
+  if (platform === 'copy') { copyText(location.href, null); return; }
+  const map = {
+    twitter:  `https://twitter.com/intent/tweet?url=${url}&text=${title}`,
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+    whatsapp: `https://wa.me/?text=${title}%20${url}`,
+  };
+  if (map[platform]) window.open(map[platform], '_blank', 'width=600,height=400');
 }
+window.shareUrl = shareUrl;
 
-// ===== COLOR PICKER =====
-function updateColor() {
-  const colorInput = document.getElementById('colorInput');
-  if (!colorInput) return;
-  const hex = colorInput.value;
-  const swatch = document.getElementById('colorSwatch');
-  if (swatch) swatch.style.background = hex;
-  const hexOut = document.getElementById('hexOutput');
-  if (hexOut) hexOut.textContent = hex.toUpperCase();
-  const r = parseInt(hex.slice(1,3),16);
-  const g = parseInt(hex.slice(3,5),16);
-  const b = parseInt(hex.slice(5,7),16);
-  const rgbOut = document.getElementById('rgbOutput');
-  if (rgbOut) rgbOut.textContent = `rgb(${r}, ${g}, ${b})`;
-  const max=Math.max(r,g,b)/255, min=Math.min(r,g,b)/255;
-  const l=(max+min)/2;
-  let s=0, h=0;
-  if (max !== min) {
-    const d=max-min;
-    s=l>0.5?d/(2-max-min):d/(max+min);
-    switch(max*255) {
-      case r: h=((g-b)/255/d+(g<b?6:0))/6; break;
-      case g: h=((b-r)/255/d+2)/6; break;
-      default: h=((r-g)/255/d+4)/6;
-    }
-  }
-  const hslOut = document.getElementById('hslOutput');
-  if (hslOut) hslOut.textContent = `hsl(${Math.round(h*360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`;
-}
+// ── Password length display ───────────────────────────────────────
+const pwLen = document.getElementById('pwLength');
+const pwDisp = document.getElementById('pwLengthDisplay');
+if (pwLen && pwDisp) pwLen.addEventListener('input', () => pwDisp.textContent = pwLen.value);
 
-// ===== UNIT CONVERTER =====
-const unitData = {
-  length: {
-    units: ['Meter','Kilometer','Centimeter','Millimeter','Mile','Yard','Foot','Inch'],
-    toM: [1,1000,0.01,0.001,1609.34,0.9144,0.3048,0.0254]
-  },
-  weight: {
-    units: ['Kilogram','Gram','Milligram','Pound','Ounce','Ton'],
-    toM: [1,0.001,0.000001,0.453592,0.0283495,1000]
-  },
-  temperature: { units: ['Celsius','Fahrenheit','Kelvin'], toM: null },
-  volume: {
-    units: ['Liter','Milliliter','Gallon (US)','Quart','Pint','Cup','Fluid Ounce'],
-    toM: [1,0.001,3.78541,0.946353,0.473176,0.236588,0.0295735]
-  },
-  speed: {
-    units: ['m/s','km/h','mph','knot'],
-    toM: [1,0.277778,0.44704,0.514444]
-  }
-};
-
-function populateUnitSelects() {
-  const typeEl = document.getElementById('unitType');
-  if (!typeEl) return;
-  const type = typeEl.value;
-  const data = unitData[type];
-  if (!data) return;
-  ['fromUnit','toUnit'].forEach((id, i) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.innerHTML = data.units.map((u,j) => `<option value="${j}"${j===i?'selected':''}>${u}</option>`).join('');
-  });
-  convertUnit();
-}
-
-function convertUnit() {
-  const typeEl = document.getElementById('unitType');
-  if (!typeEl) return;
-  const type = typeEl.value;
-  const val = parseFloat(document.getElementById('fromValue')?.value) || 0;
-  const from = parseInt(document.getElementById('fromUnit')?.value) || 0;
-  const to = parseInt(document.getElementById('toUnit')?.value) || 0;
-  const data = unitData[type];
-  if (!data) return;
-  let result;
-  if (type === 'temperature') {
-    const toCelsius = [v=>v, v=>(v-32)*5/9, v=>v-273.15];
-    const fromCelsius = [v=>v, v=>v*9/5+32, v=>v+273.15];
-    result = fromCelsius[to](toCelsius[from](val));
-  } else {
-    result = val * data.toM[from] / data.toM[to];
-  }
-  const out = document.getElementById('unitResult');
-  if (out) out.textContent = `${val} ${data.units[from]} = ${parseFloat(result.toFixed(6))} ${data.units[to]}`;
-}
-
-// ===== INVOICE GENERATOR =====
+// ── Invoice: Add item ─────────────────────────────────────────────
 function addInvoiceItem() {
-  const tbody = document.getElementById('invoiceItems');
-  if (!tbody) return;
-  const row = document.createElement('tr');
-  row.innerHTML = `<td><input type="text" placeholder="Item description" class="inv-desc"></td><td><input type="number" value="1" min="1" class="inv-qty" oninput="calcInvoice()"></td><td><input type="number" value="0.00" step="0.01" min="0" class="inv-price" oninput="calcInvoice()"></td><td style="text-align:right;font-weight:600" class="inv-total">0.00</td><td><button type="button" onclick="this.closest('tr').remove();calcInvoice()" style="background:none;border:none;color:#EF4444;cursor:pointer;font-size:18px">&times;</button></td>`;
-  tbody.appendChild(row);
-  calcInvoice();
+  const container = document.getElementById('invoiceItems');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'form-row invoice-item';
+  row.style.cssText = 'grid-template-columns:3fr 1fr 1fr auto;align-items:end;gap:10px;margin-bottom:10px;';
+  row.innerHTML = `
+    <div class="form-group" style="margin:0"><input name="item_desc" class="form-control" placeholder="Item description"></div>
+    <div class="form-group" style="margin:0"><input name="item_qty" class="form-control" type="number" value="1" min="0.01" step="0.01"></div>
+    <div class="form-group" style="margin:0"><input name="item_price" class="form-control" type="number" value="0" min="0" step="0.01"></div>
+    <button type="button" onclick="this.closest('.invoice-item').remove()" style="padding:11px 12px;background:#FEE2E2;border:none;border-radius:8px;cursor:pointer;color:#DC2626;">✕</button>`;
+  container.appendChild(row);
 }
+window.addInvoiceItem = addInvoiceItem;
 
-function calcInvoice() {
-  let subtotal = 0;
-  document.querySelectorAll('#invoiceItems tr').forEach(row => {
-    const qty = parseFloat(row.querySelector('.inv-qty')?.value) || 0;
-    const price = parseFloat(row.querySelector('.inv-price')?.value) || 0;
-    const total = qty * price;
-    const td = row.querySelector('.inv-total');
-    if (td) td.textContent = total.toFixed(2);
-    subtotal += total;
+// ── Text Diff char counts ─────────────────────────────────────────
+['diffText1','diffText2'].forEach((id,i) => {
+  const el = document.getElementById(id);
+  const counter = document.getElementById(`diffCount${i+1}`);
+  if (el && counter) el.addEventListener('input', () => {
+    counter.textContent = `${el.value.length} chars · ${el.value.split('\n').length} lines`;
   });
-  const taxRate = parseFloat(document.getElementById('invTax')?.value) || 0;
-  const tax = subtotal * taxRate / 100;
-  const grand = subtotal + tax;
-  const st = document.getElementById('invSubtotal');
-  const tx = document.getElementById('invTaxAmt');
-  const gr = document.getElementById('invGrand');
-  if (st) st.textContent = subtotal.toFixed(2);
-  if (tx) tx.textContent = tax.toFixed(2);
-  if (gr) gr.textContent = grand.toFixed(2);
+});
+
+// ── JSON live validation ──────────────────────────────────────────
+const jsonInput  = document.getElementById('jsonInput');
+const jsonStatus = document.getElementById('jsonStatus');
+if (jsonInput && jsonStatus) {
+  jsonInput.addEventListener('input', () => {
+    try { JSON.parse(jsonInput.value); jsonStatus.textContent = '✓ Valid JSON'; jsonStatus.style.color = 'var(--success)'; }
+    catch (e) { jsonStatus.textContent = `✗ ${e.message}`; jsonStatus.style.color = 'var(--danger)'; }
+  });
 }
 
-// ===== INIT =====
-document.addEventListener('DOMContentLoaded', () => {
-  populateTTSVoices();
-  populateUnitSelects();
-  updateColor();
+// ── Smooth anchor scroll ──────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+  });
 });
